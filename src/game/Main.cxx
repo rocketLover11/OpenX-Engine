@@ -1,13 +1,27 @@
 #include <iostream>
+#include "engine/IRenderer.hxx"
 #ifdef _WIN32
-#include "DX11Renderer.hxx"
+#include "engine/DX11Renderer.hxx"
 #endif
+#include "engine/GLRenderer.hxx"
 
 #include <iostream>
+#include <string>
 
-int main() {
+int main(int argc, char* argv[]) {
+	IRenderer* renderer = nullptr;
+	
 #ifdef _WIN32
-	DX11Renderer* renderer = new DX11Renderer();
+	if (argc > 1 && std::string(argv[1]) == "--use-gl") {
+		std::cout << "Using OpenGL renderer..." << std::endl;
+		renderer = new GLRenderer();
+	} else {
+		std::cout << "Using DirectX 11 renderer..." << std::endl;
+		renderer = new DX11Renderer();
+	}
+#else
+	std::cout << "Using OpenGL renderer..." << std::endl;
+	GLRenderer* renderer = new GLRenderer();
 #endif
 
 	std::cout << "Starting game..." << std::endl;

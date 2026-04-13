@@ -11,10 +11,11 @@ FetchContent_MakeAvailable(glfw)
 FetchContent_Declare(glm GIT_REPOSITORY https://github.com/g-truc/glm.git GIT_TAG 1.0.3)
 FetchContent_MakeAvailable(glm)
 
-include_directories(include include/engine)
+include_directories(include)
 set(SOURCES
     src/game/Main.cxx
-    #src/engine/GLRenderer.cxx
+    src/engine/glad.c
+    src/engine/GLRenderer.cxx
 )
 
 if(WIN32)
